@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tienda Herbalife</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+body{
+background:#f5f5f5;
+color:#333;
+}
+
+/* HEADER */
+
+header{
+background:#b7ff00;
+padding:15px 30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#000;
+}
+
+.buscador{
+flex:1;
+margin:10px 30px;
+}
+
+.buscador input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+outline:none;
+font-size:16px;
+}
+
+.menu{
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+}
+
+#contador-carrito{
+background:red;
+color:#fff;
+padding:4px 8px;
+border-radius:50%;
+font-size:13px;
+}
+
+/* BANNER */
+
+.banner{
+background:url("75748979-c3e8-4c3f-a38d-8cfe03c9c02a.jfif") center/cover;
+height:350px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+color:#fff;
+}
+
+.banner::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+}
+
+.banner-content{
+position:relative;
+z-index:2;
+}
+
+.banner h1{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.banner p{
+font-size:22px;
+}
+
+/* TITULO */
+
+.titulo-seccion{
+max-width:1200px;
+margin:40px auto 10px;
+padding:0 20px;
+font-size:35px;
+font-weight:700;
+}
+
+/* PRODUCTOS */
+
+.productos-container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.producto{
+background:#fff;
+padding:20px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.producto:hover{
+transform:translateY(-5px);
+}
+
+.producto img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.producto h3{
+font-size:22px;
+margin-bottom:10px;
+}
+
+.precio{
+font-size:32px;
+font-weight:700;
+color:#00a650;
+margin-bottom:10px;
+}
+
+.iva{
+color:#00a650;
+margin-bottom:10px;
+}
+
+.stock{
+margin-bottom:15px;
+}
+
+.stock span{
+color:#00a650;
+font-weight:700;
+}
+
+.metodos{
+font-size:14px;
+line-height:1.7;
+margin-bottom:15px;
+}
+
+.botones{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.btn{
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.comprar{
+background:#3483fa;
+color:#fff;
+}
+
+.comprar:hover{
+background:#2968c8;
+}
+
+.carrito{
+background:#fff;
+border:2px solid #3483fa;
+color:#3483fa;
+}
+
+.carrito:hover{
+background:#eaf3ff;
+}
+
+.envio{
+background:#00a650;
+color:#fff;
+}
+
+.envio:hover{
+background:#008f45;
+}
+
+/* CARRITO */
+
+.carrito-panel{
+position:fixed;
+top:90px;
+right:-400px;
+width:350px;
+max-height:80vh;
+overflow-y:auto;
+background:#fff;
+padding:20px;
+border-radius:20px 0 0 20px;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+transition:.4s;
+z-index:9999;
+}
+
+.carrito-panel.active{
+right:0;
+}
+
+.item-carrito{
+border-bottom:1px solid #ddd;
+padding:10px 0;
+}
+
+.eliminar-btn{
+background:red;
+color:#fff;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+margin-top:8px;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.6);
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:9999;
+}
+
+.modal-content{
+background:#fff;
+padding:30px;
+border-radius:20px;
+max-width:500px;
+width:100%;
+position:relative;
+}
+
+.modal-content h2{
+margin-bottom:20px;
+}
+
+.modal-content input{
+width:100%;
+padding:14px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #ccc;
+
+}
+
+.cerrar{
+position:absolute;
+top:15px;
+right:20px;
+font-size:30px;
+cursor:pointer;
+}
+
+/* INFO */
+
+.info{
+max-width:1200px;
+margin:50px auto;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+background:#fff;
+padding:30px;
+text-align:center;
+margin-top:40px;
+color:#666;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+header{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.buscador{
+width:100%;
+margin:15px 0;
+}
+
+.banner h1{
+font-size:35px;
+}
+
+.banner p{
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+Tienda Herbalife
+</div>
+
+<div class="buscador">
+<input type="text" placeholder="Buscar productos...">
+</div>
+
+<div class="menu" onclick="toggleCarrito()">
+🛒 Carrito <span id="contador-carrito">0</span>
+</div>
+
+</header>
+
+<section class="banner">
+
+<div class="banner-content">
+<h1>Productos Herbalife</h1>
+<p>Artículos personalizados para tu negocio</p>
+</div>
+
+</section>
+
+<h2 class="titulo-seccion">
+Productos Destacados
+</h2>
+
+<div class="productos-container">
+
+<!-- PRODUCTO 1 -->
+<div class="producto">
+<img src="7529a595fffddcc0886b7b40e0ae611a.jpg">
+<h3>Servilleteros MDF- incluye 12 pz</h3>
+<div class="precio">$300</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>50 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Servilleteros MDF')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Servilleteros MDF',25)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Servilleteros MDF')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 2 -->
+<div class="producto">
+<img src="ad6f9998-c93d-4ef3-aefe-d261857ce462.jfif">
+<h3>Vasos 750 ml - incluye 12 pz</h3>
+<div class="precio">$240</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>40 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Vasos 24oz')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Vasos 24oz',240)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Vasos 24oz')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 3 -->
+<div class="producto">
+<img src="8c06af1f-bc10-48cc-9c71-04ed039e043e.jfif">
+<h3>Vaso Herbalife- incluye 12 pz</h3>
+<div class="precio">$240</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>70 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Vaso Herbalife')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Vaso Herbalife',20)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Vaso Herbalife')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 4 -->
+<div class="producto">
+<img src="654bd7dc-d021-4352-b2a9-43f1766bd345.jfif">
+<h3>Vaso con Logo- incluye 12 pz</h3>
+<div class="precio">$240</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>55 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Vaso con Logo')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Vaso con Logo',35)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Vaso con Logo')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 5 -->
+<div class="producto">
+<img src="0ffe8b72-73ac-4940-9a99-01975b02be21.jfif">
+<h3>Llavero MDF</h3>
+<div class="precio">$15</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>80 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Llavero MDF')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Llavero MDF',15)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Llavero MDF')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 6 -->
+<div class="producto">
+<img src="9f7415c5-c145-443d-94bc-12cd9573651d.jfif">
+<h3>Perchero MDF</h3>
+<div class="precio">$80</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>25 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Perchero MDF')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Perchero MDF',80)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Perchero MDF')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 7 -->
+<div class="producto">
+<img src="54f963f4-5a96-4f12-9d3e-e264c04d90d1.jfif">
+<h3>Letrero 30x60</h3>
+<div class="precio">$200</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>20 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Letrero 30x60')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Letrero 30x60',200)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Letrero 30x60')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+<!-- PRODUCTO 8 -->
+<div class="producto">
+<img src="d5b5b8c4-61ce-4adb-909e-a732ba9d8edb.jfif">
+<h3>Gorra Herbalife</h3>
+<div class="precio">$70</div>
+<div class="iva">IVA incluido</div>
+<div class="stock">Stock disponible: <span>35 piezas</span></div>
+
+<div class="metodos">
+💳 Tarjetas de crédito<br>
+💳 Tarjetas de débito<br>
+🏪 OXXO
+</div>
+
+<div class="botones">
+
+<button class="btn comprar"
+onclick="comprarProducto('Gorra Herbalife')">
+Comprar ahora
+</button>
+
+<button class="btn carrito"
+onclick="agregarCarrito('Gorra Herbalife',70)">
+Agregar al carrito
+</button>
+
+<button class="btn envio"
+onclick="abrirModal('Gorra Herbalife')">
+Cotizar envío
+</button>
+
+</div>
+</div>
+
+</div>
+
+<!-- PANEL CARRITO -->
+
+<div class="carrito-panel" id="carritoPanel">
+
+<h2>Mi carrito</h2>
+
+<div id="lista-carrito"></div>
+
+<h3 id="total-carrito">
+Total: $0
+</h3>
+
+<button class="btn comprar" style="width:100%; margin-top:15px;"
+onclick="enviarPedidoWhatsApp()">
+Comprar por WhatsApp
+</button>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modalEnvio">
+
+<div class="modal-content">
+
+<span class="cerrar" onclick="cerrarModal()">
+&times;
+</span>
+
+<h2>Cotizar envío</h2>
+
+<input type="text" id="direccion"
+placeholder="Dirección o lugar de entrega">
+
+<input type="text" id="cp"
+placeholder="Código Postal">
+
+<input type="text" id="interior"
+placeholder="Número interior / Depto">
+
+<input type="text" id="nombre"
+placeholder="Nombre y apellido">
+
+<input type="text" id="telefono"
+placeholder="Teléfono">
+
+<button class="btn envio"
+style="width:100%;"
+onclick="enviarCotizacion()">
+
+Enviar cotización por WhatsApp
+
+</button>
+
+</div>
+
+</div>
+
+<section class="info">
+
+<div class="card">
+
+<h2>Características del producto</h2>
+
+<ul>
+<li>Productos personalizados</li>
+<li>Alta calidad</li>
+<li>Envíos a todo México</li>
+<li>Diseños modernos</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Características de venta</h2>
+
+<ul>
+<li>Compra segura</li>
+<li>Pagos protegidos</li>
+<li>Entrega rápida</li>
+<li>Atención personalizada</li>
+</ul>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 Tienda Herbalife | Todos los derechos reservados
+</footer>
+
+<script>
+
+const numeroWhatsApp = '5215623766624';
+
+let productoSeleccionado = '';
+
+let carrito = [];
+
+/* COMPRAR */
+
+function comprarProducto(producto){
+
+const mensaje =
+`Hola, quiero comprar el producto: ${producto}`;
+
+const url =
+`https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+window.open(url,'_blank');
+
+}
+
+/* CARRITO */
+
+function toggleCarrito(){
+
+document
+.getElementById('carritoPanel')
+.classList.toggle('active');
+
+}
+
+function agregarCarrito(nombre,precio){
+
+const producto = {
+nombre:nombre,
+precio:precio
+};
+
+carrito.push(producto);
+
+actualizarCarrito();
+
+}
+
+function actualizarCarrito(){
+
+const lista =
+document.getElementById('lista-carrito');
+
+const contador =
+document.getElementById('contador-carrito');
+
+const total =
+document.getElementById('total-carrito');
+
+lista.innerHTML = '';
+
+let totalPrecio = 0;
+
+carrito.forEach((producto,index)=>{
+
+totalPrecio += producto.precio;
+
+lista.innerHTML += `
+
+<div class="item-carrito">
+
+<h4>${producto.nombre}</h4>
+
+<p>Precio: $${producto.precio}</p>
+
+<button class="eliminar-btn"
+onclick="eliminarProducto(${index})">
+
+Eliminar
+
+</button>
+
+</div>
+
+`;
+
+});
+
+contador.innerText = carrito.length;
+
+total.innerText = `Total: $${totalPrecio}`;
+
+}
+
+function eliminarProducto(index){
+
+carrito.splice(index,1);
+
+actualizarCarrito();
+
+}
+
+function enviarPedidoWhatsApp(){
+
+if(carrito.length === 0){
+
+alert('Tu carrito está vacío');
+
+return;
+
+}
+
+let mensaje =
+'Hola, quiero comprar los siguientes productos:%0A%0A';
+
+let total = 0;
+
+carrito.forEach(producto=>{
+
+mensaje +=
+`• ${producto.nombre} - $${producto.precio}%0A`;
+
+total += producto.precio;
+
+});
+
+mensaje += `%0ATotal: $${total}`;
+
+const url =
+`https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+
+window.open(url,'_blank');
+
+}
+
+/* MODAL */
+
+function abrirModal(producto){
+
+productoSeleccionado = producto;
+
+document.getElementById('modalEnvio')
+.style.display = 'flex';
+
+}
+
+function cerrarModal(){
+
+document.getElementById('modalEnvio')
+.style.display = 'none';
+
+}
+
+function enviarCotizacion(){
+
+const direccion =
+document.getElementById('direccion').value;
+
+const cp =
+document.getElementById('cp').value;
+
+const interior =
+document.getElementById('interior').value;
+
+const nombre =
+document.getElementById('nombre').value;
+
+const telefono =
+document.getElementById('telefono').value;
+
+const mensaje =
+
+`Hola, quiero cotizar el envío del producto:
+
+Producto: ${productoSeleccionado}
+Dirección: ${direccion}
+Código Postal: ${cp}
+Número Interior / Depto: ${interior}
+Nombre: ${nombre}
+Teléfono: ${telefono}`;
+
+const url =
+`https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+window.open(url,'_blank');
+
+}
+
+window.onclick = function(event){
+
+const modal =
+document.getElementById('modalEnvio');
+
+if(event.target == modal){
+
+modal.style.display = 'none';
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
